@@ -2,7 +2,7 @@ name: Update
 
 on:
   schedule:
-    - cron: "37 */3 * * *" # the archive itself only looks every 6 hours
+    - cron: "31 * * * *" # the archive looks at :11
   push:
     branches: [main]
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
             [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no commit for $1" >&2; return 1; }
             echo "$sha"
           }
-          archive=$(latest setup-rbxcdn/build-archive)
+          archive=$(latest gyfdb/roar-build-archive)
           docs=$(latest Roblox/creator-docs)
           icons=$(latest MaximumADHD/Roblox-Client-Tracker)
           sources="{\"archive\":\"$archive\",\"docs\":\"$docs\",\"icons\":\"$icons\"}"
@@ -78,8 +78,8 @@ jobs:
 
       - name: Generate
         env:
-          # by commit, since master can be a few minutes behind
-          ARCHIVE: https://raw.githubusercontent.com/setup-rbxcdn/build-archive/${{ needs.check.outputs.archive }}/data
+          # by commit, since main can be a few minutes behind
+          ARCHIVE: https://raw.githubusercontent.com/gyfdb/roar-build-archive/${{ needs.check.outputs.archive }}/data
           FRESH: ${{ inputs.fresh && '--fresh' || '' }}
         run: bun run generate --archive "$ARCHIVE" $FRESH
 

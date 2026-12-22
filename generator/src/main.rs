@@ -30,7 +30,7 @@ struct Args {
     /// Where the build archive's data is, a folder or URL
     #[arg(
         long,
-        default_value = "https://raw.githubusercontent.com/setup-rbxcdn/build-archive/master/data"
+        default_value = "https://raw.githubusercontent.com/gyfdb/roar-build-archive/main/data"
     )]
     archive: String,
     /// Where the engine docs are, a folder (content/en-us/reference/engine) or git URL

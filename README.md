@@ -29,7 +29,7 @@ It goes to [rapi.barkafterbark.com](https://rapi.barkafterbark.com). To put it s
 
 ## Updating
 
-`.github/workflows/update.yml` does it. Every 3 hours it looks for new builds, docs or icons, and if there's anything it generates, tests, deploys and commits the new history. Pushing to `main` deploys too.
+`.github/workflows/update.yml` does it. Every hour it looks for new builds, docs or icons, and if there's anything it generates, tests, deploys and commits the new history. Pushing to `main` deploys too.
 
 It needs two repository secrets:
 
@@ -38,7 +38,7 @@ It needs two repository secrets:
 
 The site has a `sources.json` with the commits it was made from, that's how it knows if something's new. Deploying by hand leaves that out, so the next check deploys again.
 
-Builds come from [setup-rbxcdn's archive](https://github.com/setup-rbxcdn/build-archive). It's a fork of [RobloxAPI's](https://github.com/RobloxAPI/build-archive) with builds that one missed, and proper dumps for 0.726 to 0.729. If a dump older than the last few builds ever gets fixed, run the workflow by hand with "Go through every build again" on.
+Builds come from [roar-build-archive](https://github.com/gyfdb/roar-build-archive), which asks Roblox for new ones every hour and syncs with [setup-rbxcdn's](https://github.com/setup-rbxcdn/build-archive). If a dump older than the last few builds ever gets fixed, run the workflow by hand with "Go through every build again" on.
 
 ## How it works
 
