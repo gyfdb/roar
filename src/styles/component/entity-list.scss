@@ -1,0 +1,20 @@
+// List where each item is expected to have an entity icon in place of a marker.
+.entity-list {
+	--entity-list-indent: calc(var(--icon-scale) / 2);
+	list-style: none;
+	padding-left: 0;
+	ul {
+		list-style: none;
+		margin-left: var(--entity-list-indent);
+		padding-left: var(--space-3);
+	}
+	li {
+		line-height: 1.7;
+	}
+	.entity-link:not(.hub-link) {
+		color: var(--text-default);
+	}
+	a.entity-link:hover {
+		color: var(--link) !important;
+	}
+}

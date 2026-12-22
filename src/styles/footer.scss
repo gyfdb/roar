@@ -1,0 +1,59 @@
+@use "shared" as *;
+
+// Principal footer styling.
+footer.prime {
+	display: flex;
+	align-items: center;
+	flex-flow: wrap row;
+	gap: var(--space-2) var(--space-5);
+	// Browsers may have fixed UI that appears at bottom of viewport, such
+	// as link URLs.
+	padding: var(--space-3) var(--space-3) var(--space-6);
+	background-color: var(--elevated);
+	border-top: 1px solid var(--hairline);
+	color: var(--text-subtle);
+	font-size: var(--text-sm);
+
+	nav {
+		// Expand to fill remaining space, and allow wrapping.
+		flex: 1 1 auto;
+		display: flex;
+		flex-flow: wrap row;
+		> * {
+			@include ghost;
+			display: flex;
+			align-items: center;
+			height: 2rem;
+			padding: 0 var(--space-2);
+			font-weight: 500;
+		}
+	}
+
+	a[href] {
+		color: var(--text-subtle);
+		&:hover {
+			color: var(--text-default);
+		}
+	}
+
+	.license, .publication {
+		padding: 0 var(--space-2);
+		a[href] {
+			white-space: nowrap;
+			text-decoration: underline;
+			text-decoration-color: var(--line);
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	.publication {
+		svg {
+			height: 14px;
+			width: 14px;
+			vertical-align: -2px;
+		}
+		path {
+			fill: currentColor;
+		}
+	}
+}

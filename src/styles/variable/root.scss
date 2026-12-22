@@ -1,0 +1,20 @@
+@use "../shared" as *;
+
+:root {
+	// Baseline.
+	--line-height: 1.5;
+	--baseline: calc(var(--font-size) * var(--line-height));
+	--halfbase: calc(var(--baseline) / 2);
+
+	// Horizontal spacing.
+	--indent: var(--space-6);
+	--gutter: var(--space-6);
+	@media #{$reduced}, #{$small} {
+		--indent: var(--space-4);
+		--gutter: var(--space-4);
+	}
+
+	// Widths of nav/content layout.
+	--nav-width: 17rem;
+	--max-content-width: 62rem;
+}

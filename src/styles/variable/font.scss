@@ -1,0 +1,8 @@
+@use "@fontsource-variable/inter/opsz.css";
+@use "@fontsource-variable/inter/opsz-italic.css";
+@use "@fontsource-variable/geist-mono";
+
+:root {
+	--sans-serif: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--monospace: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

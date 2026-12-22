@@ -1,0 +1,21 @@
+// Small tag indicating a specific update.
+.history-tag {
+	display: inline-flex;
+	align-items: center;
+	height: 1.25rem;
+	padding: 0 0.4rem;
+	border-radius: var(--radius-full);
+	font: 500 var(--text-xs)/1 var(--monospace);
+	letter-spacing: 0;
+	white-space: nowrap;
+	vertical-align: middle;
+	@each $change, $color, $sign in (added, success, "+"), (changed, gold, "Δ"), (removed, danger, "−") {
+		&.#{$change} {
+			background-color: var(--#{$color}-tint);
+			color: var(--text-#{$color}) !important;
+			&::before {
+				content: $sign;
+			}
+		}
+	}
+}

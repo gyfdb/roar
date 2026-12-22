@@ -1,0 +1,26 @@
+// Decorate API value indicators.
+
+.api-none,
+.api-string-empty,
+.api-default-not-creatable,
+.api-default-failed,
+.api-default-no-string-value,
+.api-default-skipped-class,
+.api-default-write-only {
+	&::before {
+		color: var(--text-subtle);
+	}
+}
+
+.api-none::before { content: "none" }
+.api-default-not-creatable::before { content: "(not creatable)" }
+.api-default-failed::before { content: "(failed to create)" }
+.api-default-no-string-value::before { content: "(no value)" }
+.api-default-skipped-class::before { content: "(skipped)" }
+.api-default-write-only::before { content: "(write only)" }
+.api-string {
+	&::before, &::after {
+		content: '"';
+		color: var(--text-subtle);
+	}
+}

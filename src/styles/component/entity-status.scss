@@ -1,0 +1,12 @@
+// Decorate entity status.
+
+.deco.deprecated {
+	text-decoration: line-through;
+	text-decoration-color: var(--line-strong);
+}
+.deco.hidden {
+	opacity: 0.6;
+}
+.deco.unbrowsable {
+	opacity: 0.8;
+}

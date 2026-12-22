@@ -1,0 +1,123 @@
+@use "../shared" as *;
+
+#root-header {
+	grid-template-columns:
+		max-content // Logo
+		minmax(0, max-content) // Title
+		minmax(0, 1fr) // Navigation
+		max-content // Search
+		max-content // Settings
+	;
+
+	.nav-focuser, .root-focuser {
+		display: none;
+	}
+
+	.search-focuser, .none-focuser {
+		display: none;
+	}
+
+	#search-input:not(:focus) {
+		text-overflow: ellipsis;
+	}
+	&:has(#search-input:focus) {
+		grid-template-columns:
+			minmax(0, 1fr) // Search
+			max-content // Close button
+		;
+		.logo,
+		h1,
+		nav,
+		.nav-focuser,
+		.root-focuser,
+		.search-focuser,
+		.settings-focuser {
+			display: none;
+		}
+		.none-focuser {
+			display: flex;
+		}
+		#search-form {
+			width: 100%;
+			label {
+				width: 100%;
+				input {
+					width: 100%;
+				}
+			}
+		}
+	}
+
+	@media #{$reduced}, #{$small} {
+		grid-template-columns:
+			max-content // Panel button
+			max-content // Logo
+			minmax(0, max-content) // Title
+			minmax(min-content, 1fr) // Search
+			max-content // Settings
+		;
+		.nav-focuser, .root-focuser {
+			display: flex;
+		}
+		nav {
+			display: none;
+		}
+		#search-form {
+			width: 100%;
+			label {
+				width: 100%;
+				input {
+					width: 100%;
+				}
+			}
+		}
+	}
+	@media #{$small} {
+		grid-template-columns:
+			max-content // Panel button
+			max-content // Logo
+			minmax(0, 1fr) // Title
+			max-content // Search
+			max-content // Settings
+		;
+		.search-focuser {
+			display: flex;
+		}
+		#search {
+			display: none;
+		}
+	}
+}
+
+@media #{$small} {
+	#focus-search:checked ~ #root-header {
+		grid-template-columns:
+			minmax(0, 1fr) // Search bar
+			max-content // Close button
+		;
+		.nav-focuser, .root-focuser {
+			display: none;
+		}
+		.logo {
+			display: none;
+		}
+		h1 {
+			display: none;
+		}
+		nav {
+			display: none;
+		}
+		#search {
+			display: flex;
+		}
+		.search-focuser {
+			display: none;
+		}
+		.none-focuser {
+			display: flex;
+		}
+		.settings-focuser {
+			display: none;
+		}
+	}
+}

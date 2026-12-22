@@ -1,0 +1,27 @@
+// Top navigation
+.top-nav {
+	display: flex;
+	align-self: flex-end;
+	position: sticky;
+	bottom: var(--space-4);
+	margin: var(--space-4);
+	z-index: var(--layer-header);
+	a {
+		display: flex;
+		align-items: center;
+		height: 2rem;
+		padding: 0 var(--space-3);
+		border-radius: var(--radius-lg);
+		background-color: var(--control);
+		box-shadow: inset 0 0 0 1px var(--line), var(--shadow-lg);
+		color: var(--text-default);
+		font-size: var(--text-sm);
+		font-weight: 500;
+		&:hover {
+			background-color: var(--tint);
+		}
+		&::before {
+			content: "Top ↑";
+		}
+	}
+}

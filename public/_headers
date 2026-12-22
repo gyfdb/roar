@@ -1,0 +1,6 @@
+# these have a hash in their name
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800

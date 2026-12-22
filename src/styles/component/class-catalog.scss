@@ -1,0 +1,15 @@
+@use "../shared" as *;
+
+// Class tree sorting controls.
+.class-sort {
+	@include segmented;
+}
+#classes.catalog {
+	input[type="radio"] {
+		display: none;
+	}
+	&:has(input#class-sort-Tree:checked) label[for="class-sort-Tree"],
+	&:has(input#class-sort-Name:checked) label[for="class-sort-Name"] {
+		@include segment-selected;
+	}
+}

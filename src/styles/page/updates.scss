@@ -1,0 +1,66 @@
+@use "../shared" as *;
+
+body.type-updates {
+	#update-list {
+		list-style: none;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+	.update {
+		@include card;
+		border-radius: var(--radius-lg);
+		> summary {
+			// covers the release notes, which float
+			overflow: auto;
+			padding: 10px var(--space-4);
+			border-radius: inherit;
+			cursor: pointer;
+			&:hover {
+				background-color: var(--tint);
+			}
+		}
+		&[open] > summary {
+			border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+			border-bottom: 1px solid var(--hairline);
+		}
+		> .change-list {
+			margin: 0;
+			padding: var(--space-3) var(--space-4) var(--space-3) var(--space-8);
+			li {
+				line-height: 1.7;
+			}
+			&, ul {
+				list-style: disc;
+			}
+			::marker {
+				color: var(--line-strong);
+			}
+		}
+		&:not(:has(> .change-list > :not(.no-changes))) .change-list-toggle {
+			color: var(--text-subtle);
+		}
+	}
+	.change-list-toggle {
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+	.permalink {
+		font: 400 var(--text-xs)/1 var(--monospace);
+		letter-spacing: 0;
+		.update:not(:hover, :focus-within, :target) & {
+			color: var(--text-subtle);
+		}
+	}
+	@media #{$small} {
+		.permalink {
+			&::before {
+				content: "¶";
+			}
+			.guid {
+				display: none;
+			}
+		}
+	}
+}

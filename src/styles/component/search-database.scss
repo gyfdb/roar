@@ -1,0 +1,25 @@
+// Table for displaying large search database rows.
+table.search-database {
+	table-layout: fixed;
+	text-align: left;
+	font: 400 var(--text-xs)/1.5 var(--monospace);
+	letter-spacing: 0;
+	white-space: nowrap;
+	text-wrap: nowrap;
+	th {
+		position: sticky;
+		top: var(--runner-height);
+		background-color: var(--recessed);
+	}
+	td {
+		background-color: var(--base);
+		&.x {
+			background-color: var(--canvas);
+		}
+	}
+}
+
+// Used to allow last row of table to be scrolled next to sticky headers.
+.gap {
+	height: 100vh;
+}

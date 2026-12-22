@@ -1,0 +1,67 @@
+@use "shared" as *;
+
+html {
+	// Ensure footer is attached to bottom of viewport.
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+
+	// Adjust for main header when targeting page sections.
+	scroll-padding-top: calc(var(--runner-height) + var(--space-4));
+
+	background-color: var(--canvas);
+	color: var(--text-default);
+	@include scrollbar;
+}
+
+body {
+	// Grow to ensure footer is attached to bottom.
+	flex: 1 0 auto;
+
+	display: flex;
+	flex-direction: column;
+
+	font: var(--font-size)/var(--line-height) var(--sans-serif);
+	letter-spacing: -0.01em;
+	-webkit-font-smoothing: antialiased;
+
+	// Remove browser defaults.
+	margin: 0;
+	padding: 0;
+}
+
+a[href], .link {
+	color: var(--link);
+	text-decoration: none;
+}
+main a[href]:hover, .search-container a[href]:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+b, strong {
+	font-weight: 600;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--hairline);
+	margin: var(--space-6) 0;
+}
+
+// Elements displayed only when javascript is enabled. The script in the head
+// sets data-js.
+html:not([data-js]) .js {
+	display: none !important;
+}
+
+// Set by the client on things that ended up with nothing in them.
+[hidden] {
+	display: none !important;
+}

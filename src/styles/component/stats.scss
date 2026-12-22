@@ -1,0 +1,12 @@
+@use "../shared" as *;
+
+// Table for displaying statistics.
+table.stats {
+	@include data-table;
+	max-width: 100%;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+	td.l { text-align: left }
+	td.c { text-align: center }
+	td.r { text-align: right }
+}

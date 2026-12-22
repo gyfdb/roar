@@ -1,0 +1,13 @@
+blockquote {
+	margin: var(--baseline) 0;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-lg);
+	background-color: var(--accent-tint);
+	border: 1px solid var(--line);
+	> :first-child {
+		margin-top: 0;
+	}
+	> :last-child {
+		margin-bottom: 0;
+	}
+}

@@ -1,0 +1,36 @@
+// Colors of the Aalto design system, Cloudflare edition.
+@mixin theme-light {
+	color-scheme: light;
+	--canvas: #fffaf7;
+	--elevated: #fcf7f5;
+	--recessed: #f5f1ee;
+	--base: #ffffff;
+	--tint: #f9f4f2;
+	--control: #ffffff;
+	--interact: #d8d3d1;
+	--fill: #e9e4e2;
+	--line: #0c09081f;
+	--line-strong: #837f7d;
+	--hairline: #ede8e6;
+	--focus: #0d0a09;
+	--text-default: #1b1715;
+	--text-strong: #0d0907;
+	--text-subtle: #615d5b;
+	--text-placeholder: #898583;
+	--brand: #aa4512;
+	--brand-ring: #842d00;
+	--brand-tint: #dc846024;
+	--text-brand: #a24110;
+	--link: #006857;
+	--accent-tint: #6fd3bd40;
+	--text-accent: #005b4c;
+	--gold-tint: #ffd49373;
+	--text-gold: #7f490c;
+	--success-tint: #ddfae7b3;
+	--text-success: #006045;
+	--danger-tint: #ffe2e280;
+	--text-danger: #bc0e15;
+	--shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
+	--shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.08);
+	--shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+}

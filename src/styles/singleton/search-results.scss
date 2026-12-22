@@ -1,0 +1,45 @@
+@use "../shared" as *;
+
+#search-results {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc(var(--max-content-width) + 2 * var(--gutter));
+	margin: 0 auto;
+	padding: var(--gutter);
+
+	// Grow to ensure footer is attached to bottom.
+	flex: 1 0 auto;
+
+	h2 {
+		margin-top: 0;
+	}
+	h2 + div {
+		color: var(--text-subtle);
+	}
+	ul {
+		@include card;
+		list-style: none;
+		padding: 0;
+		overflow: hidden;
+	}
+	li {
+		padding: 7px var(--space-4);
+		&:hover {
+			background-color: var(--tint);
+		}
+		+ li {
+			border-top: 1px solid var(--hairline);
+		}
+	}
+	ul > i {
+		display: block;
+		padding: var(--space-3) var(--space-4);
+		font-style: normal;
+		color: var(--text-subtle);
+	}
+}
+
+// What the client renders into, the results take part in the page's layout.
+.search-container {
+	display: contents;
+}

@@ -1,0 +1,27 @@
+// List of status boxes.
+.status-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: var(--baseline) 0;
+}
+
+// Boxes with description of an entity status.
+.status-box {
+	padding: 10px var(--space-4);
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--line);
+
+	@each $level, $color in (low, accent), (medium, gold), (high, danger) {
+		&.#{$level} {
+			background-color: var(--#{$color}-tint);
+			.header {
+				color: var(--text-#{$color});
+			}
+		}
+	}
+
+	.header {
+		font-weight: 600;
+	}
+}

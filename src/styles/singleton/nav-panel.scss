@@ -1,0 +1,109 @@
+@use "../shared" as *;
+
+#nav-panel {
+	overflow-x: clip;
+
+	> header.prime {
+		display: none;
+	}
+
+	// Sidebar next to the content.
+	@media #{$standard} {
+		position: sticky;
+		top: var(--runner-height);
+		align-self: start;
+		box-sizing: border-box;
+		height: calc(100vh - var(--runner-height));
+		background-color: var(--elevated);
+		border-right: 1px solid var(--hairline);
+		@include scrolling;
+		overscroll-behavior: contain;
+	}
+
+	// Long ones would push the contents out of sight.
+	#hierarchy .truncated-list {
+		max-height: 14rem;
+	}
+
+	.root-focuser {
+		cursor: pointer;
+	}
+
+	@media #{$reduced}, #{$small} {
+		> header.prime {
+			display: grid;
+			grid-template-columns: max-content 1fr max-content;
+			grid-template-areas: "root . close";
+			.root-focuser { grid-area: root }
+			.none-focuser { grid-area: close }
+		}
+	}
+}
+
+// Lists of links in the panels on the left.
+#nav-panel, #root-panel {
+	> section {
+		padding: var(--space-3) var(--space-2);
+	}
+	section header h2, > section > h2 {
+		--heading-scale: 1;
+		margin: 0;
+		padding: var(--space-3) var(--space-3) 6px;
+		font: 500 var(--text-xs)/1.4 var(--sans-serif);
+		letter-spacing: 0;
+		color: var(--text-subtle);
+	}
+	ul, ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		ul, ol {
+			margin-left: var(--space-3);
+		}
+	}
+	li {
+		font: 500 var(--text-sm)/1.4 var(--sans-serif);
+	}
+	// what's not a link is either where you are, or a name for what's below
+	li:not(:has(> a, > .entity-link)) {
+		color: var(--text-subtle);
+		padding-top: 5px;
+		text-indent: var(--space-3);
+		> ol {
+			text-indent: 0;
+			margin-top: 5px;
+		}
+	}
+	li > a, .entity-link {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		padding: 5px var(--space-3);
+		border-radius: var(--radius-lg);
+		color: var(--text-default);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		text-wrap: nowrap;
+		&:hover {
+			background-color: var(--tint);
+			color: var(--text-default) !important;
+			text-decoration-line: none;
+		}
+		&.deprecated:hover {
+			text-decoration-line: line-through;
+		}
+		&:focus-visible {
+			outline-offset: -2px;
+			border-radius: var(--radius-lg);
+		}
+	}
+	li > span.entity-link, li > [aria-current] {
+		background-color: var(--tint);
+		color: var(--text-strong);
+	}
+}
+
+@media #{$reduced}, #{$small} {
+	@include show-panel-for("#focus-nav:checked ~ #root-main #nav-panel");
+}

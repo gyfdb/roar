@@ -1,0 +1,7 @@
+@use "../shared" as *;
+
+// Overflowing list that takes up a non-disruptive fraction of the viewport.
+.truncated-list {
+	max-height: 38.2vh;
+	@include scrolling;
+}

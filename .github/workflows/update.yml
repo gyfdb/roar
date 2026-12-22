@@ -1,0 +1,114 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "37 */3 * * *" # the archive itself only looks every 6 hours
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: Go through every build again
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# one at a time, and never stop halfway through a deploy
+concurrency: update
+
+env:
+  SITE: https://rapi.barkafterbark.com
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  # ─ Check ───────────────────────────────────────────────────────────────────
+  # The site says what it was made from, so only a finished deploy counts.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      archive: ${{ steps.sources.outputs.archive }}
+      sources: ${{ steps.sources.outputs.sources }}
+      changed: ${{ steps.sources.outputs.changed }}
+    steps:
+      - id: sources
+        run: |
+          latest() {
+            local sha
+            sha=$(git ls-remote "https://github.com/$1" HEAD | cut -f 1)
+            [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no commit for $1" >&2; return 1; }
+            echo "$sha"
+          }
+          archive=$(latest setup-rbxcdn/build-archive)
+          docs=$(latest Roblox/creator-docs)
+          icons=$(latest MaximumADHD/Roblox-Client-Tracker)
+          sources="{\"archive\":\"$archive\",\"docs\":\"$docs\",\"icons\":\"$icons\"}"
+          live=$(curl -fsS --retry 3 --max-time 20 "$SITE/sources.json" || true)
+          echo "latest: $sources"
+          echo "live:   ${live:-nothing}"
+          changed=true
+          if [[ $sources == "$live" ]]; then changed=false; fi
+          {
+            echo "archive=$archive"
+            echo "sources=$sources"
+            echo "changed=$changed"
+          } >> "$GITHUB_OUTPUT"
+
+  # ─ Deploy ──────────────────────────────────────────────────────────────────
+  deploy:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # for the history
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      # only for cloudflare's cli
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: generator
+      - run: bun install --frozen-lockfile
+
+      - name: Generate
+        env:
+          # by commit, since master can be a few minutes behind
+          ARCHIVE: https://raw.githubusercontent.com/setup-rbxcdn/build-archive/${{ needs.check.outputs.archive }}/data
+          FRESH: ${{ inputs.fresh && '--fresh' || '' }}
+        run: bun run generate --archive "$ARCHIVE" $FRESH
+
+      - name: Test
+        run: |
+          cargo test --release --manifest-path generator/Cargo.toml
+          bun run check
+          bun test
+
+      - name: Build
+        env:
+          SOURCES: ${{ needs.check.outputs.sources }}
+        run: |
+          bun run build
+          echo "$SOURCES" > dist/sources.json
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bunx cf deploy dist
+
+      - name: Save history
+        run: |
+          git add data/history.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          version=$(gunzip -c data/history.json.gz | bun -e 'const { updates } = await Bun.stdin.json(); console.log(Object.values(updates.at(-1).Version).join("."))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update history to $version"
+          git pull --rebase
+          git push

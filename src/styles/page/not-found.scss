@@ -1,0 +1,7 @@
+#content:has(#notfound) {
+	padding: var(--space-8) 0;
+	text-align: center;
+	h1 {
+		justify-content: center;
+	}
+}

@@ -1,0 +1,35 @@
+@use "shared" as *;
+
+// Principal main styling.
+main.prime {
+	// Grow to ensure footer is attached to bottom.
+	flex: 1 0 auto;
+
+	box-sizing: border-box;
+	padding: var(--gutter);
+	display: grid;
+	grid-template-columns: minmax(0, var(--max-content-width));
+	justify-content: center;
+
+	> article > header > :is(h1, h2) {
+		margin-top: 0;
+	}
+
+	// Headings may contain inline control inputs.
+	header > :is(h1,h2,h3,h4,h5,h6) {
+		display: flex;
+		flex-flow: wrap row;
+		align-items: center;
+		gap: 0.5rem;
+		aside {
+			font: 400 var(--text-sm)/1.4 var(--sans-serif);
+			letter-spacing: -0.01em;
+			color: var(--text-subtle);
+			margin-left: auto;
+		}
+	}
+
+	@media #{$small} {
+		word-wrap: anywhere;
+	}
+}

@@ -1,0 +1,43 @@
+// Headings.
+h1,h2,h3,h4,h5,h6,summary:has(:is(h1,h2,h3,h4,h5,h6))  {
+	font-size: var(--heading-size);
+	line-height: 1.3;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--text-strong);
+	margin: var(--space-6) 0 var(--space-3);
+}
+// The scale is for icons, which grow along with the text.
+h1 { --heading-size: var(--text-2xl); --heading-scale: 1.75 }
+h2 { --heading-size: var(--text-xl); --heading-scale: 1.4 }
+h3 { --heading-size: var(--text-lg); --heading-scale: 1.15 }
+h4 { --heading-size: var(--font-size); --heading-scale: 1 }
+h5 { --heading-size: var(--text-sm); --heading-scale: 1 }
+h6 { --heading-size: var(--text-xs); --heading-scale: 1 }
+
+h2 { margin-top: var(--space-8) }
+
+summary:has(:is(h1,h2,h3,h4,h5,h6)) {
+	cursor: pointer;
+	:is(h1,h2,h3,h4,h5,h6) {
+		margin: 0;
+		display: inline-block;
+	}
+}
+
+// Number of elements next to the text.
+.element-count {
+	font-variant-numeric: tabular-nums;
+	:is(h1,h2,h3,h4,h5,h6) & {
+		display: inline-flex;
+		align-items: center;
+		height: 1.25rem;
+		padding: 0 var(--space-2);
+		border-radius: var(--radius-full);
+		background-color: var(--fill);
+		color: var(--text-default);
+		font: 500 var(--text-xs)/1 var(--sans-serif);
+		letter-spacing: 0;
+		vertical-align: middle;
+	}
+}

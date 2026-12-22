@@ -1,0 +1,59 @@
+@use "shared" as *;
+
+// Bar at the top of the page, and of every panel.
+header.prime {
+	flex: none;
+	box-sizing: border-box;
+	height: var(--runner-height);
+	padding: 0 var(--space-3);
+	background-color: var(--canvas);
+	border-bottom: 1px solid var(--hairline);
+	display: grid;
+	align-items: center;
+	column-gap: var(--space-1);
+
+	// Gracefully hide any overflow.
+	> * {
+		overflow: hidden;
+	}
+
+	// Website title.
+	> :is(h1,h2,h3,h4,h5,h6), .root-focuser > h2 {
+		--heading-scale: 1;
+		margin: 0;
+		font: 600 var(--font-size)/1.4 var(--sans-serif);
+		color: var(--text-strong);
+		a {
+			color: inherit;
+		}
+	}
+
+	// Navigation links.
+	> nav {
+		gap: 2px;
+		padding: 0 var(--space-2);
+		a {
+			@include ghost;
+			display: flex;
+			align-items: center;
+			height: 2rem;
+			padding: 0 10px;
+			font-weight: 500;
+			// the bar hides anything outside of it
+			&:focus-visible {
+				outline-offset: -2px;
+			}
+			&[aria-current] {
+				background-color: var(--tint);
+				color: var(--text-strong);
+			}
+		}
+	}
+}
+
+// Sticky header.
+header.stick {
+	position: sticky;
+	top: 0;
+	z-index: var(--layer-header);
+}

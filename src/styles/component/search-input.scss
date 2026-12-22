@@ -1,0 +1,26 @@
+input[type="search"] {
+	appearance: none;
+	box-sizing: border-box;
+	height: 2rem;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--radius-lg);
+	background-color: var(--control);
+	// the bar hides anything outside of it, so this stays inside
+	box-shadow: inset 0 0 0 1px var(--line);
+	color: var(--text-default);
+	font: inherit;
+	letter-spacing: inherit;
+	width: 26ch;
+	min-width: 20ch;
+	&::placeholder {
+		color: var(--text-placeholder);
+	}
+	&::-webkit-search-cancel-button {
+		display: none;
+	}
+	&:focus {
+		outline: none;
+		box-shadow: inset 0 0 0 2px var(--focus);
+	}
+}

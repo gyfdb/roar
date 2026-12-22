@@ -1,0 +1,143 @@
+@use "../shared" as *;
+
+// Tables of members, parameters and enum items.
+.index-card {
+	@include data-table;
+	width: 100%;
+	td {
+		font: 400 var(--text-sm)/1.55 var(--monospace);
+		letter-spacing: 0;
+	}
+	.icon {
+		vertical-align: middle;
+	}
+	.name > .entity-link, td.col-name a {
+		color: var(--text-default);
+	}
+	.empty td, .col-desc {
+		font-family: var(--sans-serif);
+		letter-spacing: -0.01em;
+	}
+	.empty td {
+		color: var(--text-subtle);
+	}
+}
+
+// Displaying members.
+.index-card.members {
+	tbody tr {
+		transition: background-color 120ms ease-out;
+		&:hover {
+			background-color: var(--tint);
+		}
+	}
+	td {
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
+	.col-icon { padding-left: 0; padding-right: 0 }
+	.col-history { text-align: left}
+	.col-icon    { text-align: right}
+	.col-member  { text-align: left}
+
+	.col-history { width: 0 }
+	.col-icon    { width: 0 }
+
+	.member-text {
+		display: flex;
+		flex-flow: wrap row;
+		white-space: pre-wrap;
+	}
+
+	@media #{$small} {
+		.col-history { display: none }
+		.col-icon { padding-left: var(--space-3) }
+
+		.member-text {
+			> .name {
+				overflow-wrap: anywhere;
+			}
+			> :not(.name) {
+				display: none;
+			}
+		}
+	}
+}
+
+// Displaying member parameters.
+.index-card.params {
+	.col-name      { text-align: left }
+	.col-type      { text-align: left }
+	.col-valuetype { text-align: left }
+	.col-default   { text-align: left }
+	.col-return    { text-align: left }
+
+	.col-name      { width: 1% }
+	.col-type      { width: 1% }
+	.col-valuetype { width: 1% }
+	.col-default   { width: 1% }
+	.col-return    { width: 1% }
+	tr > :last-child { width: auto }
+
+	th.col-name    { white-space: nowrap }
+	th.col-return  { white-space: nowrap }
+	.col-valuetype { white-space: nowrap }
+
+	@media #{$small} {
+		display: grid;
+		justify-content: stretch;
+		grid-template-columns: 1fr;
+		overflow-wrap: anywhere;
+		> * {
+			display: block;
+			> * {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				grid-auto-columns: 1fr;
+			}
+		}
+		.col-name      { width: auto }
+		.col-return    { width: auto }
+		.col-valuetype { width: auto }
+		.col-type      { width: auto }
+
+		th.col-name, .col-return { grid-area: 2 / span 2 }
+		th.col-valuetype { grid-area: 2 / span 2 }
+
+		th.col-default { display: none }
+		td.col-default {
+			&::before {
+				content: "Default: ";
+				color: var(--text-subtle);
+			}
+			width: auto;
+			grid-area: 2 / span 2;
+			padding: 0 var(--space-3) var(--space-2);
+			border-top: 0;
+		}
+	}
+}
+
+// Displaying enum items.
+.index-card.enumitems {
+	width: auto;
+	.col-history      { text-align: left }
+	.col-icon         { text-align: right }
+	.col-name         { text-align: left }
+	.col-value        { text-align: right }
+	.col-legacy-names { text-align: left }
+	.col-tags         { text-align: left }
+
+	.col-history { width: 0 }
+	.col-icon    { width: 0 }
+	.col-name    { width: 0 }
+	.col-value   { width: 0 }
+
+	@media #{$small} {
+		width: 100%;
+		overflow-wrap: anywhere;
+		.col-history { display: none }
+		.col-name    { width: auto }
+		.col-value   { width: auto }
+	}
+}

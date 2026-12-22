@@ -1,0 +1,15 @@
+// Elements that should be highlighted when targeted.
+#root-main {
+	section:target > header,
+	details.update:target .change-list-toggle,
+	:not(section, details):target {
+		background-color: var(--brand-tint);
+		border-radius: var(--radius-md);
+	}
+	.members-sections > section:target {
+		border-color: var(--text-brand);
+		> header {
+			background-color: transparent;
+		}
+	}
+}

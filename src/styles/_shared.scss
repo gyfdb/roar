@@ -1,0 +1,118 @@
+// Breakpoints and mixins used all over.
+
+// Width breakpoints.
+$wbp-reduced: 1111px;
+$wbp-small: 673px;
+
+// (width > $wbp-reduced)
+$standard: "(min-width: #{$wbp-reduced+0.01})";
+// ($wbp-small < width <= $wbp-reduced)
+$reduced: "(min-width: #{$wbp-small+0.01}) and (max-width: #{$wbp-reduced})";
+// (width <= $wbp-small)
+$small: "(max-width: #{$wbp-small})";
+
+// Thin and out of the way until hovered.
+@mixin scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: var(--interact) transparent;
+	&:hover, &:focus-visible {
+		scrollbar-color: var(--line-strong) transparent;
+	}
+}
+
+// Anything limited in height that should become a scrolling container.
+@mixin scrolling {
+	overflow-y: auto;
+	@include scrollbar;
+}
+
+// Edge around controls and cards. Drawn inside, so it never changes a size.
+@mixin ring($color: var(--line)) {
+	box-shadow: inset 0 0 0 1px $color;
+}
+
+// Default container for content.
+@mixin card {
+	box-sizing: border-box;
+	background-color: var(--base);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-xl);
+}
+
+// Something to press that has no edge until hovered.
+@mixin ghost {
+	border-radius: var(--radius-lg);
+	color: var(--text-subtle);
+	transition: background-color 120ms ease-out, color 120ms ease-out;
+	&:hover {
+		background-color: var(--tint);
+		color: var(--text-default);
+	}
+}
+
+// Options next to each other where one is picked. Goes on what's around them,
+// the labels are the options.
+@mixin segmented {
+	display: inline-flex;
+	gap: 2px;
+	padding: 2px;
+	box-sizing: border-box;
+	height: 2rem;
+	border-radius: var(--radius-lg);
+	background-color: var(--recessed);
+	@include ring(var(--hairline));
+	label {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.5rem;
+		padding: 0 10px;
+		border-radius: var(--radius-md);
+		font: 500 var(--text-sm)/1 var(--sans-serif);
+		letter-spacing: -0.01em;
+		color: var(--text-subtle);
+		cursor: pointer;
+		&:hover {
+			color: var(--text-default);
+		}
+	}
+}
+@mixin segment-selected {
+	background-color: var(--control);
+	color: var(--text-strong);
+	box-shadow: inset 0 0 0 1px var(--line), var(--shadow-xs);
+}
+
+// Tables that look like a card.
+@mixin data-table {
+	@include card;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	:is(th, td) {
+		text-align: left;
+		vertical-align: top;
+		padding: var(--space-2) var(--space-3);
+	}
+	th {
+		background-color: var(--recessed);
+		color: var(--text-subtle);
+		font: 500 var(--text-xs)/1.5 var(--sans-serif);
+	}
+	tr + tr > *, thead + tbody > tr > *, tbody + * > tr > * {
+		border-top: 1px solid var(--hairline);
+	}
+}
+
+// See component/panel.scss.
+@mixin show-panel($side) {
+	visibility: visible;
+	#{$side}: 0;
+}
+
+@mixin show-panel-for($query) {
+	@if $query {
+		#{$query}.left { @include show-panel("left") }
+		#{$query}.right { @include show-panel("right") }
+	}
+}

@@ -1,0 +1,15 @@
+@use "../themes/light" as *;
+@use "../themes/dark" as *;
+
+// Follows the system unless the html element says otherwise.
+:root {
+	@include theme-light;
+	&.Dark {
+		@include theme-dark;
+	}
+	&.Auto {
+		@media (prefers-color-scheme: dark) {
+			@include theme-dark;
+		}
+	}
+}

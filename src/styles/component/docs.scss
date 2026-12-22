@@ -1,0 +1,54 @@
+@use "../shared" as *;
+
+.no-desc {
+	&::before {
+		color: var(--text-subtle);
+		content: "No description.";
+	}
+}
+
+.docs {
+	overflow-wrap: normal;
+
+	table {
+		@include data-table;
+		max-width: 100%;
+		// too wide for a phone, so these scroll on their own
+		@media #{$small} {
+			display: block;
+			width: max-content;
+			overflow-x: auto;
+		}
+	}
+	@media #{$small} {
+		:is(p, li, dd) {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	pre {
+		@include card;
+		border-radius: var(--radius-lg);
+		background-color: var(--recessed);
+		padding: var(--space-3) var(--space-4);
+		margin: var(--baseline) 0;
+		font-size: var(--text-sm);
+		overflow-x: auto;
+		max-height: 38.2vh;
+		@include scrolling;
+	}
+
+	img {
+		max-width: 100%;
+		border-radius: var(--radius-lg);
+	}
+}
+
+// Luau highlighting, the spans come from generator/src/luau.rs.
+.code {
+	._k { color: var(--text-brand) }
+	._nb { color: var(--text-accent) }
+	._s { color: var(--text-gold) }
+	._m { color: var(--text-success) }
+	._c { color: var(--text-subtle) }
+}

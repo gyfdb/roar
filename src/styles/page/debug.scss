@@ -1,0 +1,19 @@
+@use "../shared" as *;
+
+body.type-debug {
+	#root-main:has(#search-data) {
+		display: block;
+	}
+	.swatches {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		gap: var(--space-3);
+		> div {
+			@include card;
+			overflow: hidden;
+			padding: 4.5rem var(--space-3) var(--space-2);
+			font: 400 var(--text-xs)/1.5 var(--monospace);
+			background: linear-gradient(var(--swatch), var(--swatch)) top/100% 4rem no-repeat, var(--base);
+		}
+	}
+}

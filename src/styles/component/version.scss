@@ -1,0 +1,12 @@
+@use "../shared" as *;
+
+@media #{$small} {
+	.version {
+		.gen,
+		.sep:nth-child(3),
+		.sep:nth-child(7),
+		.commit {
+			display: none;
+		}
+	}
+}

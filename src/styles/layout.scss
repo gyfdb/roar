@@ -1,0 +1,69 @@
+@use "shared" as *;
+
+/* Layouts
+
+Defines breakpoints for different viewport sizes. The following layouts are
+defined:
+
+	standard: Default layout. For desktops.
+	reduced: For tablets.
+	small: For mobile.
+
+These names can be used by components to indicate styles that apply to the
+corresponding layout.
+
+Additionally, several classes are defined for applying elements to certain
+layouts:
+
+.show-standard
+
+	Only show element when in standard layout.
+
+.hide-standard
+
+	Hide element when in standard layout.
+
+.show-reduced
+
+	Only show element when in reduced layout.
+
+.hide-reduced
+
+	Hide element when in reduced layout.
+
+.show-small
+
+	Only show element when in small layout.
+
+.hide-small
+
+	Hide element when in small layout.
+
+The following variables can be used with interpolation to define media queries
+that are ranged to cover only the given layout:
+
+	@media \#{$standard} { ... }
+	@media \#{$reduced} { ... }
+	@media \#{$small} { ... }
+
+These can be combined to cover multiple layouts:
+
+	@media \#{$reduced}, \#{$small} { ... }
+
+*/
+
+@media #{$standard} {
+	.show-reduced:not(.show-standard) { display: none !important }
+	.show-small:not(.show-standard) { display: none !important }
+	.hide-standard { display: none !important }
+}
+@media #{$reduced} {
+	.show-standard:not(.show-reduced) { display: none !important }
+	.show-small:not(.show-reduced) { display: none !important }
+	.hide-reduced { display: none !important }
+}
+@media #{$small} {
+	.show-standard:not(.show-small) { display: none !important }
+	.show-reduced:not(.show-small) { display: none !important }
+	.hide-small { display: none !important }
+}

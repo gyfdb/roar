@@ -1,0 +1,54 @@
+// List of individual changes within an update.
+.change-list {
+	li[data-field="Tags"] {
+		.diff-values {
+			display: table;
+			padding-left: var(--indent);
+			> * {
+				display: table-row;
+				> * {
+					display: table-cell;
+				}
+			}
+			.col-label {
+				text-align: right;
+				padding-right: 1ch;
+			}
+		}
+	}
+
+	li[data-field="Parameters"] {
+		.diff-values {
+			display: flex;
+			flex-flow: wrap row;
+			padding-left: var(--indent);
+			column-gap: var(--indent);
+			> *,
+			> * > *,
+			.col-value {
+				display: inline;
+			}
+			> * {
+				border-left: 1px solid var(--line);
+				padding-left: 1ch;
+			}
+			.parameters.parameter {
+				display: block;
+				hyphens: auto;
+			}
+		}
+	}
+}
+
+// Abbreviated list.
+#history .change-list, .members-sections .change-list {
+	list-style: none;
+	padding-left: 0;
+	li {
+		line-height: 1.9;
+	}
+}
+
+.change-list-toggle {
+	cursor: pointer;
+}

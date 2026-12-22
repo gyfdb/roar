@@ -1,0 +1,41 @@
+// Things in the bar at the top, centered vertically.
+.runner-item, .runner-button {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+.runner-button {
+	padding: 0 var(--space-2);
+}
+
+// Square button with only an icon in it.
+.runner-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	border-radius: var(--radius-lg);
+	color: var(--text-subtle);
+	cursor: pointer;
+	transition: background-color 120ms ease-out, color 120ms ease-out;
+	@at-root main a[href]#{&} {
+		color: var(--text-subtle);
+	}
+	> * {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+	path {
+		fill: currentColor;
+	}
+	&:hover {
+		background-color: var(--tint);
+		color: var(--text-default);
+	}
+	&.logo > * {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+}

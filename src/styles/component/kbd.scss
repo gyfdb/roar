@@ -1,0 +1,15 @@
+@use "../shared" as *;
+
+kbd {
+	display: inline-flex;
+	align-items: center;
+	height: 1.25rem;
+	padding: 0 5px;
+	box-sizing: border-box;
+	border-radius: var(--radius-sm);
+	background-color: var(--recessed);
+	@include ring;
+	color: var(--text-subtle);
+	font: 500 0.6875rem/1 var(--sans-serif);
+	margin-right: 1px;
+}

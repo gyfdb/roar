@@ -1,0 +1,61 @@
+// Entity icon displayed within an entity link.
+.icon {
+	--scale: calc(var(--icon-scale) * var(--heading-scale,1));
+	display: inline-block;
+	height: var(--scale);
+	width: var(--scale);
+	background-size: auto var(--scale);
+}
+.Auto:root .icon {
+	background-image: var(--light, var(--dark, none));
+	@media (prefers-color-scheme: dark) {
+		background-image: var(--dark, var(--light, none));
+	}
+}
+.Light:root .icon {
+	background-image: var(--light, var(--dark, none));
+}
+.Dark:root .icon {
+	background-image: var(--dark, var(--light, none));
+}
+
+.col-icon .icon, header .icon {
+	margin: 0;
+}
+
+// Undo any scaling from headings.
+.hub-link {
+	--heading-scale: 1;
+}
+
+.update .hub-link {
+	float: right;
+}
+
+.entity-link > .picture {
+	margin-right: 0.25em;
+	vertical-align: middle;
+}
+
+.picture {
+	display: inline-flex;
+	vertical-align: middle;
+	align-self: center;
+}
+
+// No unique icon for callbacks. Use flipped function icon.
+.picture[data-type="Callback"] > .icon {
+	transform: scaleX(-1);
+}
+
+// Everything but classes has a fixed set of icons.
+@each $name in Property, Function, Event, ProtectedProperty, ProtectedFunction, ProtectedEvent, Enum, EnumItem, DataType, Group, Primitive {
+	.icon.#{$name} {
+		--light: url("/icons/light/_#{$name}.png");
+		--dark: url("/icons/dark/_#{$name}.png");
+	}
+}
+.icon.Hub {
+	--light: url("/hub.svg");
+	--dark: url("/hub.svg");
+}

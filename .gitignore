@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+.cloudflare/
+.wrangler/
+.cache/
+
+# generated, see README
+/data/*
+!/data/history.json.gz
+/public/search.db
+/public/icons/

@@ -1,0 +1,84 @@
+@use "../shared" as *;
+
+#settings-panel {
+	header.prime {
+		grid-template-columns: minmax(0, 1fr) max-content;
+		grid-template-areas: "title close";
+		h2 { grid-area: title }
+		.none-focuser { grid-area: close }
+	}
+	> section > form {
+		padding: var(--space-4);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		fieldset {
+			margin: 0;
+			padding: 0;
+			border: 0;
+			min-width: 0;
+		}
+		legend {
+			padding: 0 0 var(--space-2);
+			font: 500 var(--text-xs)/1.4 var(--sans-serif);
+			letter-spacing: 0;
+			color: var(--text-subtle);
+		}
+	}
+	.radio {
+		@include segmented;
+		display: flex;
+		label {
+			flex: 1;
+		}
+		input {
+			position: absolute;
+			opacity: 0;
+			pointer-events: none;
+		}
+		input:checked + label {
+			@include segment-selected;
+		}
+		input:focus-visible + label {
+			outline: 2px solid var(--focus);
+		}
+	}
+	.select, .checkbox {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		min-height: 2.5rem;
+		> label {
+			order: 1;
+			flex: 1;
+			padding: var(--space-2) 0;
+			cursor: pointer;
+		}
+		> :not(label) {
+			order: 2;
+		}
+	}
+	.checkbox {
+		border-top: 1px solid var(--hairline);
+	}
+	// Switches.
+	input[type="checkbox"] {
+		width: 2rem;
+		height: 1.25rem;
+		margin: 0;
+		border-radius: var(--radius-full);
+		background: var(--interact) radial-gradient(circle at center, #fff 7.5px, #0000 8px) -6px center/100% no-repeat;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		transition: background-position 150ms ease-out, background-color 150ms ease-out;
+		&:checked {
+			background-color: var(--brand);
+			background-position-x: 6px;
+			box-shadow: inset 0 0 0 1px var(--brand-ring);
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+}
+
+@include show-panel-for("#focus-settings:checked ~ #settings-panel");

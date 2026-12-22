@@ -1,0 +1,14 @@
+// Arrangement of metadata names paired with values.
+.metadata-pairs {
+	text-align: left;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+	.name {
+		padding: 2px var(--space-4) 2px 0;
+		font-weight: 500;
+		color: var(--text-subtle);
+	}
+	.value {
+		padding: 2px 0;
+	}
+}
